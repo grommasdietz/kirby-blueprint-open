@@ -1,0 +1,28 @@
+{
+    "name": "grommasdietz/custom-open",
+    "description": "Opens the pages and files of list, picker and buttons fields in a drawer",
+    "type": "kirby-plugin",
+    "license": "proprietary",
+    "version": "1.0.0",
+    "authors": [
+        {
+            "name": "Grommas Dietz",
+            "email": "info@grommas-dietz.com",
+            "homepage": "https://grommas-dietz.com"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "GrommasDietz\\Open\\": "src/"
+        }
+    },
+    "require": {
+        "getkirby/composer-installer": "^1.2"
+    },
+    "suggest": {
+        "grommasdietz/custom-model-drawer": "Provides the drawers for open: drawer"
+    },
+    "conflict": {
+        "getkirby/cms": "<6.0.1 || >=7.0"
+    }
+}
