@@ -25,6 +25,7 @@ final class ButtonsField extends NativeButtonsField
     {
         $buttons = parent::buttons();
         $drawers = static::hasModelDrawers();
+        $query   = $this->drawerQuery();
 
         foreach ($buttons as $index => $button) {
             $open = $button['open'] ?? $this->open;
@@ -46,14 +47,27 @@ final class ButtonsField extends NativeButtonsField
                 continue;
             }
 
-            $size = $this->drawer()['size'];
-
-            $buttons[$index]['drawer'] = $size === 'large' ? $path : $path . '?size=' . $size;
+            $buttons[$index]['drawer'] = $path . $query;
             $buttons[$index]['link']   = null;
             $buttons[$index]['target'] = null;
         }
 
         return $buttons;
+    }
+
+    /**
+     * Drawer options that differ from the defaults, e.g. `?size=huge`
+     */
+    protected function drawerQuery(): string
+    {
+        ['size' => $size, 'expand' => $expand] = $this->drawer();
+
+        $query = http_build_query([
+            'size'   => $size !== 'large' ? $size : null,
+            'expand' => $expand === false ? 'false' : null,
+        ]);
+
+        return $query !== '' ? '?' . $query : '';
     }
 
     /**

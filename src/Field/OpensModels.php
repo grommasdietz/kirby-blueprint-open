@@ -23,8 +23,9 @@ trait OpensModels
     protected string $open = 'view';
 
     /**
-     * Drawer options. A string is a shorthand for the size:
-     * `tiny`, `small`, `default`, `large` or `huge`
+     * Drawer options: its `size` (`tiny`, `small`, `default`, `large`
+     * or `huge`) and whether it can `expand` to the full view.
+     * A string is a shorthand for the size.
      *
      * @var array<string, mixed>|string
      */
@@ -32,7 +33,7 @@ trait OpensModels
     protected array|string $drawer = [];
 
     /**
-     * @return array{size: string}
+     * @return array{size: string, expand: bool}
      */
     public function drawer(): array
     {
@@ -40,7 +41,8 @@ trait OpensModels
         $size   = $drawer['size'] ?? null;
 
         return [
-            'size' => in_array($size, ['tiny', 'small', 'default', 'large', 'huge'], true) ? $size : 'large',
+            'size'   => in_array($size, ['tiny', 'small', 'default', 'large', 'huge'], true) ? $size : 'large',
+            'expand' => ($drawer['expand'] ?? true) !== false,
         ];
     }
 

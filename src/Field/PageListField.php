@@ -2,7 +2,6 @@
 
 namespace GrommasDietz\Open\Field;
 
-use GrommasDietz\Open\Dialog\PageCreateDialogController;
 use Kirby\Form\Field\PageListField as NativePageListField;
 
 /**
@@ -12,21 +11,5 @@ use Kirby\Form\Field\PageListField as NativePageListField;
 final class PageListField extends NativePageListField
 {
     use OpensModels;
-
-    public function dialogs(): array
-    {
-        if ($this->opensInDrawer() === false) {
-            return parent::dialogs();
-        }
-
-        return [
-            ...parent::dialogs(),
-            'create' => [
-                'action' => fn () => new PageCreateDialogController(
-                    parent:     $this->parentModel(),
-                    blueprints: $this->acceptedPageBlueprints()
-                ),
-            ],
-        ];
-    }
+    use CreatesInDrawer;
 }

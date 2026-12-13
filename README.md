@@ -44,6 +44,16 @@ clients:
 
 `drawer: { size: huge }` is the long form of the same option.
 
+A button in the drawer opens the full view. Hide it with `expand: false`:
+
+```yaml
+clients:
+  type: pagelist
+  open: drawer
+  drawer:
+    expand: false
+```
+
 | Value    | Effect                                                        |
 | -------- | ------------------------------------------------------------- |
 | `view`   | Pages and files open in their view. The default               |
@@ -118,7 +128,8 @@ The `pagelist` field keeps Kirby's create dialog with its fields and validation.
 
 - `Field\OpensModels` adds the `open` and `drawer` props. `open()` returns `drawer` only if custom-model-drawer is installed
 - `Field\PageListField`, `Field\FileListField`, `Field\PagePickerField` and `Field\FilePickerField` replace the native field classes with the trait
-- `Field\PageListField` uses its own create dialog in drawer mode. `Dialog\PageCreateDialogController` extends Kirby's create dialog. It always shows the form and adds the ID of the new page to the response
+- `Field\CreatesInDrawer` gives `Field\PageListField` its own create dialog in drawer mode. `Dialog\PageCreateDialogController` extends Kirby's create dialog. It always shows the form and adds the ID of the new page to the response
+- With [custom-batch-actions](../custom-batch-actions/README.md), `Field\BatchPageListField` and `Field\BatchFileListField` replace the list fields instead. They extend the classes of that plugin with the same traits, as Kirby registers one class per field type
 - `Field\ButtonsField` replaces the `link` of a button with a `drawer` when the link is the Panel URL of a page or file
 
 ### Panel
@@ -131,6 +142,7 @@ The `pagelist` field keeps Kirby's create dialog with its fields and validation.
 ## Limitations
 
 > [!IMPORTANT]
-> The plugin replaces the classes of the `pagelist`, `filelist`, `pagepicker`, `filepicker` and `buttons` fields and extends their internal Panel components. Test it again after every Kirby update. Another plugin that replaces one of these field classes conflicts with it.
+> The plugin replaces the classes of the `pagelist`, `filelist`, `pagepicker`, `filepicker` and `buttons` fields and extends their internal Panel components. Test it again after every Kirby update. Another plugin that replaces one of these field classes conflicts with it, except custom-batch-actions, which the lists extend.
 
 - Users have no drawer yet, so the `userpicker` field keeps Kirby’s navigation
+- The lists detect custom-batch-actions by its classes, so that plugin must load first. It does by its folder name, or through Composer's autoloader

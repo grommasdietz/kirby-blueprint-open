@@ -133,12 +133,19 @@
 				event?.preventDefault();
 				event?.stopPropagation();
 
-				const size = this.drawer?.size;
+				// only the options that differ from the defaults
+				const { size, expand } = this.drawer ?? {};
+				const query = {};
 
-				return this.$panel.drawer.open(
-					path,
-					size && size !== "large" ? { query: { size } } : {}
-				);
+				if (size && size !== "large") {
+					query.size = size;
+				}
+
+				if (expand === false) {
+					query.expand = false;
+				}
+
+				return this.$panel.drawer.open(path, { query });
 			}
 		}
 	});
