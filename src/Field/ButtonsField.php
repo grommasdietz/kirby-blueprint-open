@@ -8,7 +8,8 @@ use Kirby\Form\Field\ButtonsField as NativeButtonsField;
 /**
  * The native `buttons` field with the `open` option. In drawer mode,
  * a button that links to a page or file opens its drawer instead,
- * through Kirby's own `drawer` option of buttons.
+ * in dialog mode one that links to a page its dialog, through
+ * Kirby's own `drawer` and `dialog` options of buttons.
  *
  * Each button can set `open` itself, e.g. `open: view` to keep its link.
  */
@@ -24,8 +25,10 @@ final class ButtonsField extends NativeButtonsField
     public function buttons(): array
     {
         $buttons = parent::buttons();
-        $drawers = static::hasModelDrawers();
-        $query   = $this->drawerQuery();
+        $modes   = array_keys(array_filter([
+            'dialog' => static::hasPageDialogs(),
+            'drawer' => static::hasModelDrawers(),
+        ]));
 
         foreach ($buttons as $index => $button) {
             $open = $button['open'] ?? $this->open;
@@ -33,8 +36,7 @@ final class ButtonsField extends NativeButtonsField
 
             // buttons with their own dialog or drawer keep them
             if (
-                $drawers === false ||
-                $open !== 'drawer' ||
+                in_array($open, $modes, true) === false ||
                 empty($button['dialog']) === false ||
                 empty($button['drawer']) === false
             ) {
@@ -43,16 +45,25 @@ final class ButtonsField extends NativeButtonsField
 
             $path = static::drawerPath($button['link'] ?? null);
 
-            if ($path === null) {
+            // files have no dialog
+            if ($path === null || ($open === 'dialog' && str_contains($path, '/files/') === true)) {
                 continue;
             }
 
-            $buttons[$index]['drawer'] = $path . $query;
+            $buttons[$index][$open]    = $path . ($open === 'dialog' ? '/edit' . $this->dialogQuery() : $this->drawerQuery());
             $buttons[$index]['link']   = null;
             $buttons[$index]['target'] = null;
         }
 
         return $buttons;
+    }
+
+    /**
+     * Dialog options that differ from the defaults
+     */
+    protected function dialogQuery(): string
+    {
+        return $this->dialog()['expand'] === false ? '?expand=false' : '';
     }
 
     /**

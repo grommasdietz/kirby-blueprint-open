@@ -9,7 +9,7 @@ use GrommasDietz\BatchActions\Field\FileListField as BatchActionsFileListField;
  * Kirby registers one class per field type, so the field keeps
  * the batch actions when both plugins are installed.
  */
-final class BatchFileListField extends BatchActionsFileListField
+class BatchFileListField extends BatchActionsFileListField
 {
     use OpensModels;
 }

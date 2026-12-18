@@ -1,6 +1,6 @@
 {
     "name": "grommasdietz/custom-open",
-    "description": "Opens the pages and files of list, picker and buttons fields in a drawer",
+    "description": "Opens the pages and files of list, picker and buttons fields in a drawer or dialog",
     "type": "kirby-plugin",
     "license": "proprietary",
     "version": "1.0.0",
@@ -20,6 +20,7 @@
         "getkirby/composer-installer": "^1.2"
     },
     "suggest": {
+        "grommasdietz/custom-model-dialog": "Provides the dialogs for open: dialog",
         "grommasdietz/custom-model-drawer": "Provides the drawers for open: drawer"
     },
     "conflict": {

@@ -9,7 +9,7 @@ use GrommasDietz\BatchActions\Field\PageListField as BatchActionsPageListField;
  * Kirby registers one class per field type, so the field keeps
  * the batch actions when both plugins are installed.
  */
-final class BatchPageListField extends BatchActionsPageListField
+class BatchPageListField extends BatchActionsPageListField
 {
     use OpensModels;
     use CreatesInDrawer;
