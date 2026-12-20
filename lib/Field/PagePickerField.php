@@ -7,7 +7,7 @@ use Kirby\Form\Field\PagePickerField as NativePagePickerField;
 /**
  * The native `pagepicker` field with the `open` option
  */
-class PagePickerField extends NativePagePickerField
+final class PagePickerField extends NativePagePickerField
 {
     use OpensModels;
 }
