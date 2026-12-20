@@ -1,19 +1,30 @@
-# Open
+# Kirby Open
 
 Adds the `open` option to the fields that link to pages and files: `pagelist`, `filelist`, `pagepicker`, `filepicker` and `buttons`. With `open: drawer`, a page or file opens in a drawer instead of its view, so editors stay where they came from. With `open: dialog`, the fields of a page open in a dialog. The tags of pages in tables have the same option.
 
-The drawers come from [custom-model-drawer](../custom-model-drawer/README.md), the dialogs from [custom-model-dialog](../custom-model-dialog/README.md). Without them, the fields keep Kirby's navigation.
-
-## Classification
-
-- Scope: `project-specific (custom)`
-- Mode: `opt-in`
+The drawers come from [kirby-model-drawer](https://github.com/grommasdietz/kirby-model-drawer#readme), the dialogs from [kirby-model-dialog](https://github.com/grommasdietz/kirby-model-dialog#readme). Without them, the fields keep Kirby's navigation.
 
 ## Requirements
 
 - Kirby 6.0.1 or later, below 7. Checked against Kirby 6.0.2
-- custom-model-drawer for `open: drawer`
-- custom-model-dialog for `open: dialog`
+- PHP 8.3 or later
+- kirby-model-drawer for `open: drawer`
+- kirby-model-dialog for `open: dialog`
+
+## Installation
+
+The repository is private for now. Add it to the `composer.json` of the site and require the plugin:
+
+```bash
+composer config repositories.kirby-open vcs https://github.com/grommasdietz/kirby-open
+composer require grommasdietz/kirby-open:dev-main
+```
+
+Composer suggests these plugins, which work together with this one:
+
+- [kirby-model-drawer](https://github.com/grommasdietz/kirby-model-drawer#readme): Provides the drawers for `open: drawer`
+- [kirby-model-dialog](https://github.com/grommasdietz/kirby-model-dialog#readme): Provides the dialogs for `open: dialog`
+- [kirby-batch-actions](https://github.com/grommasdietz/kirby-batch-actions#readme): Keeps the batch actions of lists that open their entries elsewhere
 
 ---
 
@@ -55,7 +66,7 @@ clients:
     expand: false
 ```
 
-Open related pages in a dialog, to change a value without leaving the current page. See [Drawer or dialog](../custom-model-dialog/README.md#drawer-or-dialog) for when to use which:
+Open related pages in a dialog, to change a value without leaving the current page. See [Drawer or dialog](https://github.com/grommasdietz/kirby-model-dialog#drawer-or-dialog) for when to use which:
 
 ```yaml
 clients:
@@ -63,7 +74,7 @@ clients:
   open: dialog
 ```
 
-The button “Open” in the dialog leads to the whole page in a drawer, with the options of `drawer`. If the field is in a drawer itself, the page takes the place of that drawer. Without custom-model-drawer, it opens in its view. Hide the button with `expand: false`:
+The button “Open” in the dialog leads to the whole page in a drawer, with the options of `drawer`. If the field is in a drawer itself, the page takes the place of that drawer. Without kirby-model-drawer, it opens in its view. Hide the button with `expand: false`:
 
 ```yaml
 clients:
@@ -73,23 +84,23 @@ clients:
     expand: false
 ```
 
-| Value    | Effect                                                        |
-| -------- | ------------------------------------------------------------- |
-| `view`   | Pages and files open in their view. The default               |
-| `drawer` | Pages and files open in a drawer, if custom-model-drawer runs |
-| `dialog` | Pages open in a dialog, if custom-model-dialog runs. Files open in their view |
+| Value    | Effect                                                                       |
+| -------- | ---------------------------------------------------------------------------- |
+| `view`   | Pages and files open in their view. The default                              |
+| `drawer` | Pages and files open in a drawer, if kirby-model-drawer runs                 |
+| `dialog` | Pages open in a dialog, if kirby-model-dialog runs. Files open in their view |
 
 Every other value counts as `view`, such as `area` from Kirby Blueprint Areas.
 
 ### Fields
 
-| Field        | Opens in the drawer or dialog                           |
-| ------------ | ------------------------------------------------------- |
+| Field        | Opens in the drawer or dialog                                     |
+| ------------ | ----------------------------------------------------------------- |
 | `pagelist`   | Its pages. With `drawer`, also a page created with the Add button |
-| `filelist`   | Its files                                               |
-| `pagepicker` | The selected pages                                      |
-| `filepicker` | The selected files                                      |
-| `buttons`    | Buttons whose `link` is the Panel URL of a page or file |
+| `filelist`   | Its files                                                         |
+| `pagepicker` | The selected pages                                                |
+| `filepicker` | The selected files                                                |
+| `buttons`    | Buttons whose `link` is the Panel URL of a page or file           |
 
 Legacy blueprints work as well. Kirby turns the `pages` and `files` sections into `pagelist` and `filelist` fields, and the `pages` and `files` fields into `pagepicker` and `filepicker`, before it creates the field. The plugin therefore only replaces the Kirby 6 field types.
 
@@ -171,27 +182,27 @@ The `pagelist` field keeps Kirby's create dialog with its fields and validation.
 - `Field\OpensModels` adds the `open`, `dialog` and `drawer` props. `open()` returns `drawer` or `dialog` only if the plugin for it is installed
 - `Field\PageListField`, `Field\FileListField`, `Field\PagePickerField` and `Field\FilePickerField` replace the native field classes with the trait
 - `Field\CreatesInDrawer` gives `Field\PageListField` its own create dialog in drawer mode. `Dialog\PageCreateDialogController` extends Kirby's create dialog. It always shows the form and adds the ID of the new page to the response
-- With [custom-batch-actions](../custom-batch-actions/README.md), `Field\BatchPageListField` and `Field\BatchFileListField` replace the list fields instead. They extend the classes of that plugin with the same traits, as Kirby registers one class per field type
+- With [kirby-batch-actions](https://github.com/grommasdietz/kirby-batch-actions#readme), `Field\BatchPageListField` and `Field\BatchFileListField` replace the list fields instead. They extend the classes of that plugin with the same traits, as Kirby registers one class per field type
 - `Field\ButtonsField` replaces the `link` of a button with a `drawer` or `dialog` when the link is the Panel URL of a page, or with a `drawer` for a file
 
 ### Panel
 
 - `opensModels(entries)` is a mixin for a native list or picker field. A click on an entry opens the drawer at the path of the entry's view, e.g. `pages/office+clients+acme`
-- `opensPaths` opens a path in a drawer or dialog. In a drawer, it uses the methods that [custom-model-drawer](../custom-model-drawer/README.md#in-fields-and-buttons) provides
+- `opensPaths` opens a path in a drawer or dialog. In a drawer, it uses the methods that [kirby-model-drawer](https://github.com/grommasdietz/kirby-model-drawer#in-fields-and-buttons) provides
 - `opensTags` adds the option to the tags of a `pagepicker` column. `k-open-tags` shows them as links, as Kirby only prints their text
 - `createsInDrawer` keeps the create dialog of `k-pagelist-field` and opens the new page in a drawer
 - `refreshesEntries` loads the entries of a picker again after a page was saved in a drawer or dialog, as its title, link or image may have changed
 - `refreshesTags` does the same for the pages that a `pagepicker` column shows as tags in a table. Kirby keeps them, also when the list loads again
-- `marksChanges(entries)` gives the image of an entry the class `has-changes` while its model has unsaved changes in a drawer. It listens to the event `model.changes` and loads nothing. The blueprint sets the same class for the first load, and CSS gives it a look, see [custom-office](../custom-office/README.md#unsaved-changes)
+- `marksChanges(entries)` gives the image of an entry the class `has-changes` while its model has unsaved changes in a drawer. It listens to the event `model.changes` and loads nothing. The blueprint sets the same class for the first load, and CSS gives it a look, see [kirby-office](https://github.com/grommasdietz/kirby-office#unsaved-changes)
 
 ---
 
 ## Limitations
 
 > [!IMPORTANT]
-> The plugin replaces the classes of the `pagelist`, `filelist`, `pagepicker`, `filepicker` and `buttons` fields and extends their internal Panel components. Test it again after every Kirby update. Another plugin that replaces one of these field classes conflicts with it, except custom-batch-actions, which the lists extend, [custom-state-field](../custom-state-field/README.md), which extends the lists, and [custom-picker](../custom-picker/README.md), which extends the page picker.
+> The plugin replaces the classes of the `pagelist`, `filelist`, `pagepicker`, `filepicker` and `buttons` fields and extends their internal Panel components. Test it again after every Kirby update. Another plugin that replaces one of these field classes conflicts with it, except kirby-batch-actions, which the lists extend, [kirby-state-field](https://github.com/grommasdietz/kirby-state-field#readme), which extends the lists, and [kirby-picker](https://github.com/grommasdietz/kirby-picker#readme), which extends the page picker.
 
 - Tags that do not fit into a cell are counted as “+2”, as in Kirby. This count cannot be clicked
 - A list with `open: dialog` goes to the view of a page that was created with the Add button, as in Kirby
 - Users have no drawer yet, so the `userpicker` field keeps Kirby’s navigation
-- The lists detect custom-batch-actions by its classes, so that plugin must load first. It does by its folder name, or through Composer's autoloader
+- The lists detect kirby-batch-actions by its classes, so that plugin must load first. It does by its folder name, or through Composer's autoloader

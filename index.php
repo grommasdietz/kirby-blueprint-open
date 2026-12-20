@@ -10,20 +10,33 @@ use GrommasDietz\Open\Field\PageListField;
 use GrommasDietz\Open\Field\PagePickerField;
 use Kirby\Cms\App;
 
-load([
-    'GrommasDietz\\Open\\Dialog\\PageCreateDialogController' => 'src/Dialog/PageCreateDialogController.php',
-    'GrommasDietz\\Open\\Field\\BatchFileListField'          => 'src/Field/BatchFileListField.php',
-    'GrommasDietz\\Open\\Field\\BatchPageListField'          => 'src/Field/BatchPageListField.php',
-    'GrommasDietz\\Open\\Field\\CreatesInDrawer'             => 'src/Field/CreatesInDrawer.php',
-    'GrommasDietz\\Open\\Field\\OpensModels'                 => 'src/Field/OpensModels.php',
-    'GrommasDietz\\Open\\Field\\ButtonsField'                => 'src/Field/ButtonsField.php',
-    'GrommasDietz\\Open\\Field\\FileListField'               => 'src/Field/FileListField.php',
-    'GrommasDietz\\Open\\Field\\FilePickerField'             => 'src/Field/FilePickerField.php',
-    'GrommasDietz\\Open\\Field\\PageListField'               => 'src/Field/PageListField.php',
-    'GrommasDietz\\Open\\Field\\PagePickerField'             => 'src/Field/PagePickerField.php',
-], __DIR__);
+// Composer installations and the development playground already autoload the plugin and
+// its dependencies. Only a manual installation loads the plugin's own vendor folder, so the development
+// packages of a checkout never replace the site's.
+if (!class_exists(\GrommasDietz\Open\Dialog\PageCreateDialogController::class)) {
+    $autoload = __DIR__ . '/vendor/autoload.php';
 
-// Kirby registers one class per field type. With custom-batch-actions,
+    if (is_file($autoload)) {
+        require_once $autoload;
+    } else {
+        spl_autoload_register(static function (string $class): void {
+            $prefix = 'GrommasDietz\\Open\\';
+
+            if (!str_starts_with($class, $prefix)) {
+                return;
+            }
+
+            $relative = substr($class, strlen($prefix));
+            $file = __DIR__ . '/lib/' . str_replace('\\', '/', $relative) . '.php';
+
+            if (is_file($file)) {
+                require_once $file;
+            }
+        });
+    }
+}
+
+// Kirby registers one class per field type. With kirby-batch-actions,
 // which loads before this plugin, the lists extend its classes.
 $batchActions = class_exists(BatchActionsPageListField::class);
 
