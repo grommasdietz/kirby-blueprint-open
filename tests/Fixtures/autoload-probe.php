@@ -9,7 +9,7 @@ $app = new Kirby\Cms\App(['roots' => [
     'index' => $root . '/playground',
     'config' => $root . '/tests/Fixtures/config',
 ]]);
-$plugin = $app->plugin('grommasdietz/open');
+$plugin = $app->plugin('grommasdietz/blueprint-open');
 if ($plugin?->root() !== realpath($root)) {
     throw new RuntimeException('The playground did not load the checkout as a plugin.');
 }

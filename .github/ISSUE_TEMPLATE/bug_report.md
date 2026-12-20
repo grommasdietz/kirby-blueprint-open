@@ -29,7 +29,7 @@ labels: bug
 
 ## Setup details
 
-**Kirby Open version**
+**Kirby Blueprint Open version**
 
 <!-- Plugin version or commit hash. -->
 

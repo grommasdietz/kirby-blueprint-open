@@ -442,7 +442,7 @@
 	const pickerEntries = (field) => field.selected;
 	const tagEntries = (preview) => preview.tags;
 
-	window.panel.plugin("grommasdietz/open", {
+	window.panel.plugin("grommasdietz/blueprint-open", {
 		components: {
 			"k-open-tags": openTags,
 			"k-pagelist-field": {

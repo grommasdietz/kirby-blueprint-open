@@ -1,5 +1,5 @@
 {
-    "name": "grommasdietz/kirby-open",
+    "name": "grommasdietz/kirby-blueprint-open",
     "description": "Opens the pages and files of list, picker and buttons fields in a drawer or dialog",
     "version": "1.0.0",
     "type": "kirby-plugin",
@@ -13,9 +13,9 @@
         }
     ],
     "support": {
-        "issues": "https://github.com/grommasdietz/kirby-open/issues",
-        "source": "https://github.com/grommasdietz/kirby-open",
-        "docs": "https://github.com/grommasdietz/kirby-open/blob/main/README.md"
+        "issues": "https://github.com/grommasdietz/kirby-blueprint-open/issues",
+        "source": "https://github.com/grommasdietz/kirby-blueprint-open",
+        "docs": "https://github.com/grommasdietz/kirby-blueprint-open/blob/main/README.md"
     },
     "keywords": [
         "kirby",

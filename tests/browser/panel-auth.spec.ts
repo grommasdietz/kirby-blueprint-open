@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const PANEL_EMAIL = process.env.KIRBY_USER_EMAIL ?? "admin@kirby-open.test";
+const PANEL_EMAIL = process.env.KIRBY_USER_EMAIL ?? "admin@kirby-blueprint-open.test";
 const PANEL_PASSWORD = process.env.KIRBY_USER_PASSWORD ?? "playwright";
 
 test.describe("Panel authentication", () => {

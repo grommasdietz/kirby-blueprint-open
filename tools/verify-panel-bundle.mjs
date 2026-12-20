@@ -2,7 +2,7 @@
 import fs from "node:fs";
 
 const runtimeMarkers = [
-  "grommasdietz/open",
+  "grommasdietz/blueprint-open",
 ];
 const errors = [];
 

@@ -1,5 +1,5 @@
 {
-  "name": "kirby-open",
+  "name": "kirby-blueprint-open",
   "version": "1.0.0",
   "description": "Opens the pages and files of list, picker and buttons fields in a drawer or dialog",
   "license": "SEE LICENSE IN LICENSE.md",
