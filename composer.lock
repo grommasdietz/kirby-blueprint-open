@@ -2145,7 +2145,7 @@
             "version": "dev-main",
             "source": {
                 "type": "git",
-                "url": "git@github.com:grommasdietz/kirby-batch-actions.git",
+                "url": "https://github.com/grommasdietz/kirby-batch-actions.git",
                 "reference": "1f99b8e98a2680579aa2166fe5a59162c6d1d03b"
             },
             "dist": {

@@ -2,3 +2,11 @@
 
 > [!NOTE]
 > This file is maintained automatically by semantic-release.
+
+## 1.0.0 (2026-12-20)
+
+### Features
+
+* add drawer options and batch fields support ([93bd3e7](https://github.com/grommasdietz/kirby-blueprint-open/commit/93bd3e7d3bf0a4cc8aeb360dbb7dec00fb63640b))
+* add the open option to list, picker and buttons fields ([5b80d8f](https://github.com/grommasdietz/kirby-blueprint-open/commit/5b80d8fdcaa2a8713f37c7a743e8eba4a2d6bab6))
+* open: dialog, links for tags in tables and refreshed entries ([3db5f67](https://github.com/grommasdietz/kirby-blueprint-open/commit/3db5f67ef78e486273c44844e005ebd7d2a87db5))
