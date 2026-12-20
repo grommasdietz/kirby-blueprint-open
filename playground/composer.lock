@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7adcfd0a4b76e078371b6443c34dd0c1",
+    "content-hash": "8b0f61b351eefa00ce291bb89e1430b5",
     "packages": [
         {
             "name": "christian-riesen/base32",
@@ -540,16 +540,16 @@
         },
         {
             "name": "grommasdietz/kirby-batch-actions",
-            "version": "dev-main",
+            "version": "1.0.0",
             "source": {
                 "type": "git",
-                "url": "git@github.com:grommasdietz/kirby-batch-actions.git",
-                "reference": "1f99b8e98a2680579aa2166fe5a59162c6d1d03b"
+                "url": "https://github.com/grommasdietz/kirby-batch-actions.git",
+                "reference": "81bee5ffb82402d6f7521801c009f6194593bbc0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/grommasdietz/kirby-batch-actions/zipball/1f99b8e98a2680579aa2166fe5a59162c6d1d03b",
-                "reference": "1f99b8e98a2680579aa2166fe5a59162c6d1d03b",
+                "url": "https://api.github.com/repos/grommasdietz/kirby-batch-actions/zipball/81bee5ffb82402d6f7521801c009f6194593bbc0",
+                "reference": "81bee5ffb82402d6f7521801c009f6194593bbc0",
                 "shasum": ""
             },
             "require": {
@@ -568,7 +568,6 @@
             "suggest": {
                 "grommasdietz/kirby-status-transitions": "Offers only the statuses that a page may change to"
             },
-            "default-branch": true,
             "type": "kirby-plugin",
             "extra": {
                 "kirby": {
@@ -580,84 +579,9 @@
                     "GrommasDietz\\BatchActions\\": "lib/"
                 }
             },
-            "scripts": {
-                "setup": [
-                    "@php tools/playground-secrets.php",
-                    "composer install -d playground",
-                    "composer install"
-                ],
-                "test": [
-                    "@test:unit",
-                    "@test:integration",
-                    "@test:smoke",
-                    "@test:checks"
-                ],
-                "test:unit": [
-                    "./vendor/bin/phpunit --testsuite Unit"
-                ],
-                "test:integration": [
-                    "./vendor/bin/phpunit --testsuite Integration"
-                ],
-                "test:smoke": [
-                    "php tests/run.php"
-                ],
-                "test:checks": [
-                    "@php tests/batch.php"
-                ],
-                "test:coverage": [
-                    "./vendor/bin/phpunit --coverage-text"
-                ],
-                "psalm": [
-                    "./vendor/bin/psalm --no-cache --show-info=true"
-                ],
-                "lint": [
-                    "./vendor/bin/php-cs-fixer fix --dry-run --diff"
-                ],
-                "lint:fix": [
-                    "./vendor/bin/php-cs-fixer fix"
-                ],
-                "format": [
-                    "@lint:fix"
-                ],
-                "playground:reset": [
-                    "php tools/reset-playground.php --plugins"
-                ],
-                "playground:seed": [
-                    "php tools/seed-playground.php"
-                ],
-                "release:check": [
-                    "node tools/verify-release-archive.mjs"
-                ],
-                "verify": [
-                    "@verify:composer",
-                    "@lint",
-                    "@psalm",
-                    "@test",
-                    "@notices:check"
-                ],
-                "notices:generate": [
-                    "php tools/generate-third-party-notices.php"
-                ],
-                "post-update-cmd": [
-                    "@notices:generate"
-                ],
-                "update:dev": [
-                    "@composer update phpunit/phpunit vimeo/psalm friendsofphp/php-cs-fixer getkirby/cms --with-all-dependencies"
-                ],
-                "playground:update": [
-                    "@composer --working-dir=playground update --with-all-dependencies"
-                ],
-                "verify:composer": [
-                    "@composer validate --strict --no-check-version",
-                    "@composer check-platform-reqs"
-                ],
-                "notices:check": [
-                    "@notices:generate",
-                    "git diff --exit-code -- THIRD_PARTY_NOTICES.md"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "proprietary"
+                "MIT"
             ],
             "authors": [
                 {
@@ -675,11 +599,12 @@
                 "kirby6"
             ],
             "support": {
+                "docs": "https://github.com/grommasdietz/kirby-batch-actions/blob/main/README.md",
                 "issues": "https://github.com/grommasdietz/kirby-batch-actions/issues",
-                "source": "https://github.com/grommasdietz/kirby-batch-actions",
-                "docs": "https://github.com/grommasdietz/kirby-batch-actions/blob/main/README.md"
+                "source": "https://github.com/grommasdietz/kirby-batch-actions"
             },
-            "time": "2026-12-20T19:43:06+00:00"
+            "time": "2026-12-20T22:38:21+00:00",
+            "published-time": "2026-12-20T23:26:09+00:00"
         },
         {
             "name": "laminas/laminas-escaper",
@@ -1537,9 +1462,7 @@
     "packages-dev": [],
     "aliases": [],
     "minimum-stability": "dev",
-    "stability-flags": {
-        "grommasdietz/kirby-batch-actions": 20
-    },
+    "stability-flags": {},
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
