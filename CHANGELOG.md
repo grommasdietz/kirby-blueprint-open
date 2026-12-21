@@ -3,6 +3,12 @@
 > [!NOTE]
 > This file is maintained automatically by semantic-release.
 
+## [1.0.1](https://github.com/grommasdietz/kirby-blueprint-open/compare/v1.0.0...v1.0.1) (2026-12-21)
+
+### Bug Fixes
+
+* let other plugins extend the page picker field ([e7fbb0f](https://github.com/grommasdietz/kirby-blueprint-open/commit/e7fbb0f060ab2a6ec33168063af2042720cc4f24))
+
 ## 1.0.0 (2026-12-20)
 
 ### Features
