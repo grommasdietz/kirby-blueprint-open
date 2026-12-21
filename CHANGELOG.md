@@ -3,6 +3,19 @@
 > [!NOTE]
 > This file is maintained automatically by semantic-release.
 
+## [2.0.0](https://github.com/grommasdietz/kirby-option-open/compare/v1.0.1...v2.0.0) (2026-12-21)
+
+### ⚠ BREAKING CHANGES
+
+* the package is grommasdietz/kirby-option-open and the
+  plugin handle grommasdietz/option-open. Replace
+  grommasdietz/kirby-blueprint-open with it. The blueprint option open
+  stays the same.
+
+### Features
+
+* rename to kirby-option-open ([cfff005](https://github.com/grommasdietz/kirby-option-open/commit/cfff005cb51b5dcb61bc7320096a41b2ca1af804))
+
 ## [1.0.1](https://github.com/grommasdietz/kirby-blueprint-open/compare/v1.0.0...v1.0.1) (2026-12-21)
 
 ### Bug Fixes
