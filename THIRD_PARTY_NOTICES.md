@@ -1,6 +1,6 @@
 # Third-party notices
 
-Kirby Blueprint Open uses the following third-party dependencies:
+Kirby Open Option uses the following third-party dependencies:
 
 ---
 

@@ -21,7 +21,7 @@ use GrommasDietz\Open\Tests\Support\TestEnvironment;
 try {
     $kirby = TestEnvironment::boot();
 
-    if ($kirby->plugin('grommasdietz/blueprint-open') === null) {
+    if ($kirby->plugin('grommasdietz/option-open') === null) {
         throw new RuntimeException('Plugin registration failed.');
     }
 

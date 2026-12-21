@@ -41,7 +41,7 @@ if (!class_exists(\GrommasDietz\Open\Dialog\PageCreateDialogController::class)) 
 $batchActions = class_exists(BatchActionsPageListField::class);
 
 App::plugin(
-    name: 'grommasdietz/blueprint-open',
+    name: 'grommasdietz/option-open',
     extends: [
         'fields' => [
             'buttons'    => ButtonsField::class,

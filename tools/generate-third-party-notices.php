@@ -102,8 +102,8 @@ if (is_file($outFile)) {
 
 $hasSections = count($sections) > 0;
 $intro = $hasSections
-    ? 'Kirby Blueprint Open uses the following third-party dependencies:'
-    : 'Kirby Blueprint Open does not use any generated third-party dependency notices.';
+    ? 'Kirby Open Option uses the following third-party dependencies:'
+    : 'Kirby Open Option does not use any generated third-party dependency notices.';
 
 $header = <<<MD
 # Third-party notices

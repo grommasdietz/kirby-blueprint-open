@@ -1,4 +1,4 @@
-# Kirby Blueprint Open
+# Kirby Open Option
 
 Open pages and files from blueprint fields in a drawer or a dialog in the [Kirby CMS](https://getkirby.com) Panel. The plugin adds the `open` option to `pagelist`, `filelist`, `pagepicker`, `filepicker`, the tags of tables and a `buttons` field.
 
@@ -11,12 +11,23 @@ Open pages and files from blueprint fields in a drawer or a dialog in the [Kirby
 
 ## Installation
 
+Kirby Model Drawer and Kirby Model Dialog install this plugin with them:
+
 ```bash
-composer require grommasdietz/kirby-blueprint-open
+composer require grommasdietz/kirby-model-drawer
+```
+
+To install it alone, for other plugins that open pages and files:
+
+```bash
+composer require grommasdietz/kirby-option-open
 ```
 
 > [!TIP]
-> For a manual install, download the **Source code (zip)** archive of a GitHub release and copy it to `site/plugins/kirby-blueprint-open`.
+> For a manual install, download the **Source code (zip)** archive of a GitHub release and copy it to `site/plugins/kirby-option-open`.
+
+> [!NOTE]
+> The plugin was called Kirby Blueprint Open before 2.0. Remove `grommasdietz/kirby-blueprint-open` when you install it.
 
 ## Quickstart
 

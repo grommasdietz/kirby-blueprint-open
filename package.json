@@ -1,5 +1,5 @@
 {
-  "name": "kirby-blueprint-open",
+  "name": "kirby-option-open",
   "version": "1.0.1",
   "description": "Opens the pages and files of list, picker and buttons fields in a drawer or dialog",
   "license": "MIT",

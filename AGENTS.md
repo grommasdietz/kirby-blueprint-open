@@ -1,13 +1,13 @@
 # Agent guide
 
-Repository guide for the Kirby Blueprint Open plugin (`grommasdietz/blueprint-open`).
+Repository guide for the Kirby Open Option plugin (`grommasdietz/option-open`).
 
-## Blueprint Open rules
+## Open Option rules
 
 - **Keep it ready-to-install.** Composer and GitHub tag-archive installs must work without running `composer` or `npm`.
-- Plugin entry: `index.php` registers `App::plugin('grommasdietz/blueprint-open', ...)`. PHP code lives under `lib` (namespace `GrommasDietz\\Open\\`).
+- Plugin entry: `index.php` registers `App::plugin('grommasdietz/option-open', ...)`. PHP code lives under `lib` (namespace `GrommasDietz\\Open\\`).
 - Panel source lives under `src` and builds with `kirbyup` into `index.js`.
-- Keep the handle `grommasdietz/blueprint-open`, its options and translations `grommasdietz.blueprint-open.*` and the names of blueprints, fields and stored values stable. Sites configure and store them.
+- Keep the handle `grommasdietz/option-open`, its options and translations `grommasdietz.option-open.*` and the names of blueprints, fields and stored values stable. Sites configure and store them.
 - `kirby-batch-actions` is a development dependency for the checks, installed from Packagist.
 - `playground` is the self-contained Kirby site for integration and browser tests.
 - Focused commands: `pnpm lint`, `pnpm run test:browser`, `composer test` and `composer psalm`.

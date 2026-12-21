@@ -237,7 +237,7 @@ final class TestEnvironment
         $app->impersonate('kirby');
 
         $app->users()->create([
-            'email' => 'admin@kirby-blueprint-open.test',
+            'email' => 'admin@kirby-option-open.test',
             'name' => 'Test Admin',
             'role' => 'admin',
             'password' => 'playwright',
