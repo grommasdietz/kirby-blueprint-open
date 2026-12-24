@@ -3,17 +3,17 @@
 namespace GrommasDietz\Open\Field;
 
 use Kirby\Cms\App;
-use Kirby\Form\Field\ButtonsField as NativeButtonsField;
 
 /**
- * The native `buttons` field with the `open` option. In drawer mode,
+ * The registered `buttons` field with the `open` option. In drawer mode,
  * a button that links to a page or file opens its drawer instead,
  * in dialog mode one that links to a page its dialog, through
  * Kirby's own `drawer` and `dialog` options of buttons.
  *
  * Each button can set `open` itself, e.g. `open: view` to keep its link.
+ * The parent is an alias, see `GrommasDietz\Open\Fields`.
  */
-final class ButtonsField extends NativeButtonsField
+class ButtonsField extends ButtonsFieldParent
 {
     use OpensModels;
 

@@ -2,12 +2,11 @@
 
 namespace GrommasDietz\Open\Field;
 
-use Kirby\Form\Field\FileListField as NativeFileListField;
-
 /**
- * The native `filelist` field with the `open` option
+ * The registered `filelist` field with the `open` option.
+ * Its parent is an alias, see `GrommasDietz\Open\Fields`.
  */
-class FileListField extends NativeFileListField
+class FileListField extends FileListFieldParent
 {
     use OpensModels;
 }
