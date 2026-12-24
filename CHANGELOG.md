@@ -3,6 +3,12 @@
 > [!NOTE]
 > This file is maintained automatically by semantic-release.
 
+## [2.0.1](https://github.com/grommasdietz/kirby-option-open/compare/v2.0.0...v2.0.1) (2026-12-24)
+
+### Bug Fixes
+
+* extend whichever field classes are registered ([a42f4a1](https://github.com/grommasdietz/kirby-option-open/commit/a42f4a10e2f591fd885fc54df8c2c65b713ede30))
+
 ## [2.0.0](https://github.com/grommasdietz/kirby-option-open/compare/v1.0.1...v2.0.0) (2026-12-21)
 
 ### ⚠ BREAKING CHANGES
