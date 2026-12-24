@@ -1,13 +1,6 @@
 <?php
 
-use GrommasDietz\BatchActions\Field\PageListField as BatchActionsPageListField;
-use GrommasDietz\Open\Field\BatchFileListField;
-use GrommasDietz\Open\Field\BatchPageListField;
-use GrommasDietz\Open\Field\ButtonsField;
-use GrommasDietz\Open\Field\FileListField;
-use GrommasDietz\Open\Field\FilePickerField;
-use GrommasDietz\Open\Field\PageListField;
-use GrommasDietz\Open\Field\PagePickerField;
+use GrommasDietz\Open\Fields;
 use Kirby\Cms\App;
 
 // Composer installations and the development playground already autoload the plugin and
@@ -36,19 +29,12 @@ if (!class_exists(\GrommasDietz\Open\Dialog\PageCreateDialogController::class)) 
     }
 }
 
-// Kirby registers one class per field type. With kirby-batch-actions,
-// which loads before this plugin, the lists extend its classes.
-$batchActions = class_exists(BatchActionsPageListField::class);
-
 App::plugin(
     name: 'grommasdietz/option-open',
     extends: [
-        'fields' => [
-            'buttons'    => ButtonsField::class,
-            'filelist'   => $batchActions ? BatchFileListField::class : FileListField::class,
-            'filepicker' => FilePickerField::class,
-            'pagelist'   => $batchActions ? BatchPageListField::class : PageListField::class,
-            'pagepicker' => PagePickerField::class,
+        'hooks' => [
+            // extends the fields of whichever plugin replaced them last
+            'system.loadPlugins:after' => fn () => Fields::extend(),
         ],
     ]
 );

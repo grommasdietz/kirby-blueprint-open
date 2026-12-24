@@ -156,12 +156,11 @@ The `pagelist` field keeps Kirby's create dialog with its fields and validation.
 ## Limitations
 
 > [!IMPORTANT]
-> The plugin replaces the classes of the `pagelist`, `filelist`, `pagepicker`, `filepicker` and `buttons` fields and extends their internal Panel components. Test it again after every Kirby update. Another plugin that replaces one of these field classes conflicts with it, except [kirby-batch-actions](https://github.com/grommasdietz/kirby-batch-actions), which the lists extend, and [kirby-field-state](https://github.com/grommasdietz/kirby-field-state), which extends the lists.
+> The plugin extends the classes of the `pagelist`, `filelist`, `pagepicker`, `filepicker` and `buttons` fields and their internal Panel components. Test it again after every Kirby update. It keeps what other plugins add to these fields, such as [kirby-batch-actions](https://github.com/grommasdietz/kirby-batch-actions) and [kirby-field-state](https://github.com/grommasdietz/kirby-field-state). Only a field class that another plugin declares `final` keeps Kirby's navigation.
 
 - Tags that do not fit into a cell are counted as “+2”, as in Kirby. This count cannot be clicked
 - A list with `open: dialog` goes to the view of a page that was created with the Add button, as in Kirby
 - Users have no drawer yet, so the `userpicker` field keeps Kirby’s navigation
-- The lists detect kirby-batch-actions by its classes, so that plugin must load first. It does by its folder name, or through Composer's autoloader
 
 ---
 

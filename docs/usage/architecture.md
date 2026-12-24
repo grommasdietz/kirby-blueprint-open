@@ -3,10 +3,10 @@
 ## PHP
 
 - `Field\OpensModels` adds the `open`, `dialog` and `drawer` props. `open()` returns `drawer` or `dialog` only if the plugin for it is installed
-- `Field\PageListField`, `Field\FileListField`, `Field\PagePickerField` and `Field\FilePickerField` replace the native field classes with the trait
+- `Fields` puts the classes of the plugin on top of the registered ones once all plugins are loaded, as Kirby registers one class per field type. `Field\PageListField` extends `Field\PageListFieldParent`, an alias of the class that was registered before, and so keeps what other plugins added
+- `Field\PageListField`, `Field\FileListField`, `Field\PagePickerField` and `Field\FilePickerField` add only the trait
 - `Field\CreatesInDrawer` gives `Field\PageListField` its own create dialog in drawer mode. `Dialog\PageCreateDialogController` extends Kirby's create dialog. It always shows the form and adds the ID of the new page to the response
-- With [kirby-batch-actions](https://github.com/grommasdietz/kirby-batch-actions#readme), `Field\BatchPageListField` and `Field\BatchFileListField` replace the list fields instead. They extend the classes of that plugin with the same traits, as Kirby registers one class per field type
-- `Field\ButtonsField` replaces the `link` of a button with a `drawer` or `dialog` when the link is the Panel URL of a page, or with a `drawer` for a file
+- `Field\ButtonsField` also replaces the `link` of a button with a `drawer` or `dialog` when the link is the Panel URL of a page, or with a `drawer` for a file
 
 ## Panel
 

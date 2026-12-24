@@ -2,15 +2,11 @@
 
 namespace GrommasDietz\Open\Field;
 
-use Kirby\Form\Field\PagePickerField as NativePagePickerField;
-
 /**
- * The native `pagepicker` field with the `open` option
- *
- * Not final: other plugins extend the class that is registered for
- * `pagepicker`, such as kirby-pagepicker-status with its `status`.
+ * The registered `pagepicker` field with the `open` option.
+ * Its parent is an alias, see `GrommasDietz\Open\Fields`.
  */
-class PagePickerField extends NativePagePickerField
+class PagePickerField extends PagePickerFieldParent
 {
     use OpensModels;
 }

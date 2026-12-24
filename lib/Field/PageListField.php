@@ -2,13 +2,12 @@
 
 namespace GrommasDietz\Open\Field;
 
-use Kirby\Form\Field\PageListField as NativePageListField;
-
 /**
- * The native `pagelist` field with the `open` option. In drawer mode,
- * a new page opens in a drawer instead of its view.
+ * The registered `pagelist` field with the `open` option. In drawer
+ * mode, a new page opens in a drawer instead of its view.
+ * Its parent is an alias, see `GrommasDietz\Open\Fields`.
  */
-class PageListField extends NativePageListField
+class PageListField extends PageListFieldParent
 {
     use OpensModels;
     use CreatesInDrawer;

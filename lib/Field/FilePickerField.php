@@ -2,12 +2,11 @@
 
 namespace GrommasDietz\Open\Field;
 
-use Kirby\Form\Field\FilePickerField as NativeFilePickerField;
-
 /**
- * The native `filepicker` field with the `open` option
+ * The registered `filepicker` field with the `open` option.
+ * Its parent is an alias, see `GrommasDietz\Open\Fields`.
  */
-final class FilePickerField extends NativeFilePickerField
+class FilePickerField extends FilePickerFieldParent
 {
     use OpensModels;
 }
